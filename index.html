@@ -895,10 +895,12 @@ const cocSlot=k=>{const x=SLOT_COC[k];return upl(k,{title:x.t,hint:x.h})};
 function fpBody(keys){return `<div>${[...keys].map(k=>`<div class="q"><b aria-hidden="true">${k}</b><div>${yn('coc.fp.'+k,FPQ[k][0])}${D.coc.fp[k]==='Yes'?note(`<p><strong>Attach a separate sheet</strong> with full details${FPQ[k][1]?'. '+FPQ[k][1]:', plus supporting documents such as correspondence with the regulator.'}</p>`,1)+cocSlot('coc-fp-'+k):''}</div></div>`).join('')}</div>
  ${keys.includes('C')?note('<p>Before answering C, check your rights under the Criminal Records (Clean Slate) Act 2004.</p>'):note('<p><strong>About question M.</strong> You don’t need to declare minor mental health matters, one-off episodes of illness, mild exam anxiety, or a single mild episode of depression tied to a specific event such as a bereavement. You would be expected to declare a persistent or recurring condition. Your branch can talk this through with you in confidence.</p>')}`}
 const fpCheck=keys=>[...keys].filter(k=>!D.coc.fp[k]).map(k=>({k:'coc.fp.'+k,m:'Choose yes or no.'}));
-/* 8 weeks for the certificate plus about 4 for the High Court */
-function applyBy(){const h=toDate(D.hearDate);if(!h||h<today)return '';const d=new Date(h.getFullYear(),h.getMonth(),h.getDate()-84),n=daysTo(d);
- if(n<0)return note('<p><strong>Your ceremony is less than 12 weeks away</strong>, which is less than the eight weeks the Law Society needs plus about four weeks for the High Court. Apply as soon as you can, and check the deadlines with your Law Society branch.</p>',1);
- return note(`<p>To allow eight weeks for this certificate and about four for the High Court, aim to send this application by <strong>${esc(fdd(d))}</strong>${n===0?', which is today':n===1?', which is tomorrow':`, ${n} days from today`}.</p>`)}
+/* Law Society branches only accept applications in a set window for each ceremony.
+   In the 2027 list, most windows open 16 weeks before the ceremony and close 13 weeks before.
+   The helper doesn't know each window, so it points to the official dates instead of working out a date. */
+function applyBy(){const h=toDate(D.hearDate);if(!h||h<today)return '';const dates='<a href="https://www.lawsociety.org.nz/starting-as-a-lawyer/joining-the-legal-profession/admission/admission-dates/" target="_blank" rel="noopener">admission dates page</a>';
+ if(daysTo(h)<91)return note(`<p><strong>Your ceremony is less than 13 weeks away.</strong> The Law Society’s application window for it may already have closed. Check the Law Society’s ${dates} and contact your Law Society branch as soon as you can.</p>`,1);
+ return note(`<p>The Law Society only accepts applications during a set window for each ceremony. Most windows open about 16 weeks before the ceremony and close about 13 weeks before. Check the exact dates for your ceremony on the Law Society’s ${dates}, and send this application inside that window.</p>`)}
 
 const S_COC=[
 {id:'coc-about',part:'coc',nav:'About you',sec:'1',title:'Pronouns and ethnicity',lead:'Everything on this page is optional. Your title and gender are with your name.',
